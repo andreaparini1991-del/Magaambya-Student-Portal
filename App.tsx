@@ -78,7 +78,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({ label, value, options, onCh
   }, []);
 
   return (
-    <div className={`relative ${className}`} ref={dropdownRef}>
+    <div className={`relative ${className}`} ref={dropdownRef} style={{ zIndex: isOpen ? 100 : 'auto' }}>
       {label && <label className="text-[10px] font-bold uppercase text-stone-500 mb-1.5 block tracking-widest">{label}</label>}
       <button
         type="button"
@@ -207,8 +207,17 @@ const App: React.FC = () => {
     return saved !== null ? (parseInt(saved, 10) || 0) : 0;
   });
   
-  const [selectedExamBranchId, setSelectedExamBranchId] = useState<string>(() => localStorage.getItem('magaambya_primaryBranch') || magaambyaData.branches[0].id);
-  const [selectedExamBranchId2, setSelectedExamBranchId2] = useState<string>(() => localStorage.getItem('magaambya_secondaryBranch') || magaambyaData.branches[1].id);
+  const [selectedExamBranchId, setSelectedExamBranchId] = useState<string>(primaryBranch);
+  const [selectedExamBranchId2, setSelectedExamBranchId2] = useState<string>(secondaryBranch);
+
+  // Sync exam branch selection when PG branch settings change
+  useEffect(() => {
+    setSelectedExamBranchId(primaryBranch);
+  }, [primaryBranch]);
+
+  useEffect(() => {
+    setSelectedExamBranchId2(secondaryBranch);
+  }, [secondaryBranch]);
 
   const [selectedExamSubject, setSelectedExamSubject] = useState<string>('');
   const [selectedExamSubject2, setSelectedExamSubject2] = useState<string>('');
@@ -218,6 +227,7 @@ const App: React.FC = () => {
   const [selectedPerk2, setSelectedPerk2] = useState<string>('');
   const [selectedPerk3, setSelectedPerk3] = useState<string>('');
   const [selectedTutor, setSelectedTutor] = useState<string>('');
+  const [socialStudents, setSocialStudents] = useState<string[]>(['', '', '']);
 
   const [friendships, setFriendships] = useState<Record<string, number>>(() => {
     const saved = localStorage.getItem('magaambya_friendships');
@@ -269,45 +279,51 @@ const App: React.FC = () => {
       });
   }, []);
 
+  // Handle character selection from the CSV data
   const handleCharacterSelect = (name: string) => {
     setCharName(name);
-    // Explicitly casting remoteCharacters find result to avoid unknown errors
-    const data = remoteCharacters.find(c => c.name === name) as Record<string, any> | undefined;
+    // Explicitly handle character search and type conversion to avoid 'unknown' issues
+    const data = remoteCharacters.find(c => (c as any).name === name);
     if (!data) return;
 
-    // Sincronizzazione campi PG richiesti dal Master
-    if (data["Livello"]) setCharLevel(Number(data["Livello"]) || 1);
+    const charData = data as Record<string, any>;
+
+    // Ensure numeric conversion for all levels
+    if (charData["Livello"] !== undefined) {
+      const lv = Number(charData["Livello"]);
+      if (!isNaN(lv)) setCharLevel(lv);
+    }
     
-    if (data["Primaria"]) {
-      const bId = branchNameMap[String(data["Primaria"])];
+    if (charData["Primaria"]) {
+      const bId = branchNameMap[String(charData["Primaria"])];
       if (bId) {
         setPrimaryBranch(bId);
         setSelectedExamBranchId(bId);
       }
     }
-    if (data["Liv Primaria"] !== undefined) {
-       setPrimaryLevel(Number(data["Liv Primaria"]) || 0);
+    if (charData["Liv Primaria"] !== undefined) {
+       const val = Number(charData["Liv Primaria"]);
+       if (!isNaN(val)) setPrimaryLevel(val);
     }
 
-    if (data["Secondaria"]) {
-      const bId = branchNameMap[String(data["Secondaria"])];
+    if (charData["Secondaria"]) {
+      const bId = branchNameMap[String(charData["Secondaria"])];
       if (bId) {
         setSecondaryBranch(bId);
         setSelectedExamBranchId2(bId);
       }
     }
-    if (data["Liv Secondaria"] !== undefined) {
-       setSecondaryLevel(Number(data["Liv Secondaria"]) || 0);
+    if (charData["Liv Secondaria"] !== undefined) {
+       const val = Number(charData["Liv Secondaria"]);
+       if (!isNaN(val)) setSecondaryLevel(val);
     }
 
-    // Sincronizzazione stelle legami (Indice = Valore CSV - 1)
     const newFriendships = { ...friendships };
     magaambyaData.students.forEach(student => {
-      const val = data[student.name];
+      const val = charData[student.name];
       if (val !== undefined && val !== "") {
         const num = parseInt(String(val), 10);
         if (!isNaN(num)) {
-          // Se trova 1 -> Conoscente (indice 0), 2 -> Apprezzato (indice 1), ecc.
           newFriendships[student.name] = Math.max(0, Math.min(5, num - 1));
         }
       }
@@ -315,9 +331,6 @@ const App: React.FC = () => {
     setFriendships(newFriendships);
   };
 
-  /**
-   * Helper to handle numeric inputs safely. 
-   */
   const handleNumericInput = (value: string, setter: (val: number) => void) => {
     if (value === '') { setter(0); return; }
     const num = parseInt(value, 10);
@@ -598,6 +611,61 @@ const App: React.FC = () => {
                 </div>
               )}
 
+              {/* Vantaggi d'Aula Summary Area */}
+              {(selectedPerk1 || selectedPerk2 || selectedPerk3) && (
+                <div className="card-parchment p-4 border-l-4 border-l-amber-600 shadow-sm animate-magic">
+                  <h3 className="text-[10px] font-black uppercase text-amber-700 tracking-widest mb-2 flex items-center gap-2">
+                    <Icon name="sparkles" className="w-3 h-3" /> Vantaggi d'Aula Attivi
+                  </h3>
+                  <div className="space-y-2">
+                    {[selectedPerk1, selectedPerk2, selectedPerk3].map((p, i) => {
+                      if (!p) return null;
+                      const student = magaambyaData.students.find(s => s.name === p);
+                      return (
+                        <div key={i} className="text-[11px] leading-tight border-b border-amber-50 last:border-0 pb-1 last:pb-0">
+                          <span className="font-bold text-[#7b1113]">{p}: </span>
+                          <span className="text-stone-600 italic">
+                            {student?.bonus_perk.includes(':') ? student.bonus_perk.split(':')[1].trim() : student?.bonus_perk}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {examActivity === 'socializzare' && socialStudents.some(s => s !== '') && (
+                <div className="space-y-3 mb-4">
+                  {socialStudents.map((studentName, idx) => {
+                    const student = magaambyaData.students.find(s => s.name === studentName);
+                    if (!student) return null;
+                    const bColor = getBranchColor(student.branchId);
+                    return (
+                      <div key={idx} className="card-parchment p-4 border-l-4 shadow-sm animate-magic" style={{ borderLeftColor: bColor.primary }}>
+                        <div className="flex justify-between items-start border-b border-stone-100 pb-2 mb-2">
+                          <div>
+                            <h3 className="text-[10px] font-black uppercase text-stone-500 tracking-widest">Obiettivo Sociale</h3>
+                            <p className="font-bold text-[#7b1113] text-sm">{student.name}</p>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-[9px] uppercase font-bold text-stone-400 block">CD Standard (PG)</span>
+                            <span className="text-[#7b1113] font-black text-xl font-magical">{socialDC}</span>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          <span className="text-[9px] text-stone-400 uppercase font-bold mr-1 self-center">Affinità:</span>
+                          {student.notable_skills.map(skill => (
+                            <span key={skill} className="px-2 py-0.5 bg-stone-100 text-[#2c241d] text-[9px] font-bold uppercase rounded-sm border border-stone-200">
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
               {selectedExamSubject && (
                 <div className="card-parchment p-4 border-l-4 shadow-sm animate-magic" style={{ borderLeftColor: getBranchColor(selectedExamData?.branchId || null).primary }}>
                   <div className="flex justify-between items-start border-b border-stone-100 pb-2 mb-2">
@@ -814,6 +882,32 @@ const App: React.FC = () => {
               </div>
 
               <div className="h-px bg-stone-100 my-2"></div>
+
+              {examActivity === 'socializzare' && (
+                <div className="space-y-3 p-3 bg-stone-50 border border-stone-100 rounded-sm animate-magic">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Icon name="users" className="text-[#7b1113] w-4 h-4" />
+                    <h3 className="font-magical text-[#7b1113] text-[10px] tracking-widest">Obiettivi Sociali</h3>
+                  </div>
+                  {[0, 1, 2].map(idx => (
+                    <CustomSelect 
+                      key={idx}
+                      label={`Compagno ${idx + 1}`}
+                      value={socialStudents[idx]}
+                      accentColor="#7b1113"
+                      placeholder="Scegli studente..."
+                      options={magaambyaData.students
+                        .filter(s => !socialStudents.includes(s.name) || socialStudents[idx] === s.name)
+                        .map(s => ({ value: s.name, label: s.name, subtitle: s.personality_tag }))}
+                      onChange={(val) => {
+                        const newSocial = [...socialStudents];
+                        newSocial[idx] = val;
+                        setSocialStudents(newSocial);
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
 
               <CustomSelect 
                 label="Tutor della Sessione" 
