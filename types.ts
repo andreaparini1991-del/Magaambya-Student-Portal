@@ -51,6 +51,16 @@ export interface Course {
   year: number;
 }
 
+export interface RemoteCharacter {
+  name: string;
+  "Livello"?: string;
+  "Primaria"?: string;
+  "Liv Primaria"?: string;
+  "Secondaria"?: string;
+  "Liv Secondaria"?: string;
+  [key: string]: string | undefined;
+}
+
 export interface MagaambyaData {
   branches: Branch[];
   generalProgression: GeneralBenefit[];

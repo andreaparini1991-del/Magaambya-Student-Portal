@@ -145,51 +145,74 @@ export const magaambyaData: MagaambyaData = {
     }
   ],
   "students": [
-    { "name": "Chizire", "branchId": "cascade", "bonus_perk": "Ben riposato: Chizire trova sempre un posto per riposare. Quando si Sgobba, tira due volte la prova contro l'affaticamento.", "personality_tag": "Pigro ma geniale", "image_ref": "https://pathfinderwiki.com/w/images/thumb/5/5e/Chizire.png/250px-Chizire.png", "notable_skills": ["Crafting", "Deception", "Diplomacy", "Nature"] },
-    { "name": "Mariama", "branchId": "cascade", "bonus_perk": "Temperamento bipolare: Se si fallisce Socializzare, si può ripetere il tiro una volta.", "personality_tag": "La Calamità Irriverente", "image_ref": "https://pathfinderwiki.com/w/images/thumb/6/66/Mariama_Sohn.png/250px-Mariama_Sohn.png", "notable_skills": ["Deception", "Intimidation", "Occultism", "Religion"] },
-    { "name": "Ignaci", "branchId": "emerald", "bonus_perk": "Conoscenza sicura: Quando si Studia in Gruppo, ci si può focalizzare su due abilità.", "personality_tag": "L'Alchimista Lucido", "image_ref": "https://pathfinderwiki.com/w/images/thumb/2/22/Ignaci_Ahlatt.png/250px-Ignaci_Ahlatt.png", "notable_skills": ["Crafting", "Society", "Stealth", "Thievery"] },
-    { "name": "Tzeniwe", "branchId": "emerald", "bonus_perk": "Attendente devoto: Finché Tzeniwe è nel gruppo, ogni partecipante ottiene un bonus +1.", "personality_tag": "La Madre Protettiva", "image_ref": "https://pathfinderwiki.com/w/images/thumb/6/62/Tzeniwe.png/250px-Tzeniwe.png", "notable_skills": ["Crafting", "Diplomacy", "Performance", "Society"] },
-    { "name": "Anchor Root", "branchId": "rain", "bonus_perk": "Custode d'ossa: Si può ripetere un test per Studiare in Gruppo.", "personality_tag": "Ansiosa custode d'ossa", "image_ref": "https://pathfinderwiki.com/w/images/thumb/4/47/Anchor_Root.png/250px-Anchor_Root.png", "notable_skills": ["Nature", "Occultism", "Stealth", "Survival"] },
-    { "name": "Haibram", "branchId": "rain", "bonus_perk": "Vai forte: Quando si Sgobba, si sostiene l'esame 3 volte, ma la DC affaticamento sale a 12.", "personality_tag": "Esuberante ed impulsivo", "image_ref": "https://pathfinderwiki.com/w/images/thumb/3/3d/Haibram_Fuadjot.png/250px-Haibram_Fuadjot.png", "notable_skills": ["Arcana", "Athletics", "Intimidation", "Survival"] },
-    { "name": "Esi", "branchId": "tempest", "bonus_perk": "Modello di Ruolo: Il bonus Tutoraggio aumenta se sei Maestro o Leggendario.", "personality_tag": "Modello di virtù", "image_ref": "https://pathfinderwiki.com/w/images/thumb/c/c5/Esi_Djue.png/250px-Esi_Djue.png", "notable_skills": ["Arcana", "Athletics", "Diplomacy", "Society"] },
-    { "name": "Noxolo", "branchId": "uzunjati", "bonus_perk": "Passato travagliato: Nello Studio in Gruppo, i fallimenti critici valgono come fallimenti.", "personality_tag": "La Custode dei Morti", "image_ref": "https://pathfinderwiki.com/w/images/thumb/c/c2/Noxolo.png/250px-Noxolo.png", "notable_skills": ["Deception", "Medicine", "Performance", "Religion"] },
-    { "name": "Okoro", "branchId": "uzunjati", "bonus_perk": "Routine Senghor: Nello studio di gruppo, fallimenti e successi critici valgono come successi.", "personality_tag": "Il Cantastorie Solare", "image_ref": "https://pathfinderwiki.com/w/images/thumb/d/d4/Okoro_Obu.png/250px-Okoro_Obu.png", "notable_skills": ["Athletics", "Diplomacy", "Performance", "Occultism"] }
+    { "name": "Chizire", "branchId": "cascade", "bonus_perk": "Ben riposato: Chizire trova sempre un posto per riposare, anche se è socialmente inappropriato. Quando si Sgobba, tirare due volte la prova contro l'affaticamento e usare il risultato migliore", "personality_tag": "Pigro ma geniale", "image_ref": "https://pathfinderwiki.com/w/images/thumb/5/5e/Chizire.png/250px-Chizire.png", "notable_skills": ["Crafting", "Deception", "Diplomacy", "Nature"] },
+    { "name": "Mariama", "branchId": "cascade", "bonus_perk": "Temperamento bipolare: Mariama è nota per il suo approccio imprevedibile agli incontri sociali. Se si fallisce una prova di abilità di Socializzare, si può ripetere il tiro e usare il nuovo risultato; questo è un effetto di fortuna.", "personality_tag": "La Calamità Irriverente", "image_ref": "https://pathfinderwiki.com/w/images/thumb/6/66/Mariama_Sohn.png/250px-Mariama_Sohn.png", "notable_skills": ["Deception", "Intimidation", "Occultism", "Religion"] },
+    { "name": "Ignaci", "branchId": "emerald", "bonus_perk": "Conoscenza sicura: Ignaci possiede un vasto patrimonio di conoscenze, anche se le sue fonti sono spesso discutibili. Quando si Studia in Gruppo, ci si può focalizzare su due abilità invece che su una, entrambe con una penalità di -2.", "personality_tag": "L'Alchimista Lucido", "image_ref": "https://pathfinderwiki.com/w/images/thumb/2/22/Ignaci_Ahlatt.png/250px-Ignaci_Ahlatt.png", "notable_skills": ["Crafting", "Society", "Stealth", "Thievery"] },
+    { "name": "Tzeniwe", "branchId": "emerald", "bonus_perk": "Attendente devoto: Tzwenize si impegna costantemente per creare un ambiente confortevole e piacevole. Finché Tzeniwe fa parte del vostro Gruppo di Studio, ogni partecipante ottiene un bonus di circostanza di +1.", "personality_tag": "La Madre Protettiva", "image_ref": "https://pathfinderwiki.com/w/images/thumb/6/62/Tzeniwe.png/250px-Tzeniwe.png", "notable_skills": ["Crafting", "Diplomacy", "Performance", "Society"] },
+    { "name": "Anchor Root", "branchId": "rain", "bonus_perk": "Custode d'ossa in addestramento: La natura ansiosa di Anchor Root le impone di prepararsi sempre al peggiore degli scenari possibili. Si può ripetere un test per Studiare in Gruppo; è un effetto di fortuna.", "personality_tag": "Ansiosa custode d'ossa", "image_ref": "https://pathfinderwiki.com/w/images/thumb/4/47/Anchor_Root.png/250px-Anchor_Root.png", "notable_skills": ["Nature", "Occultism", "Stealth", "Survival"] },
+    { "name": "Haibram", "branchId": "rain", "bonus_perk": "Vai forte o vai a casa: Haibram non ha la disciplina necessaria per studiare costantemente, anche se sa quando tagliare i ponti. Quando si Sgobba, si può sostenere gli esami tre volte anziché due, ma la prova di difficoltà contro l'affaticamento aumenta a 12.", "personality_tag": "Esuberante ed impulsivo", "image_ref": "https://pathfinderwiki.com/w/images/thumb/3/3d/Haibram_Fuadjot.png/250px-Haibram_Fuadjot.png", "notable_skills": ["Arcana", "Athletics", "Intimidation", "Survival"] },
+    { "name": "Esi", "branchId": "tempest", "bonus_perk": "Modello di Ruolo: Esi non manca mai di difendere coloro che hanno bisogno del suo aiuto. Quando si riceve Tutoraggio da Esi, si aumenta il bonus di stato a +2 se si è maestri nella prova che si tenta, e a +3 se si è leggendari.", "personality_tag": "Modello di virtù", "image_ref": "https://pathfinderwiki.com/w/images/thumb/c/c5/Esi_Djue.png/250px-Esi_Djue.png", "notable_skills": ["Arcana", "Athletics", "Diplomacy", "Society"] },
+    { "name": "Noxolo", "branchId": "uzunjati", "bonus_perk": "Passato travagliato: Sebbene Noxolo sia spesso presa dal suo passato, sa come rimanere ottimista anche nelle situazioni peggiori. Quando si Studia in un Gruppo, si può trattare i fallimenti critici come fallimenti.", "personality_tag": "La Custode dei Morti", "image_ref": "https://pathfinderwiki.com/w/images/thumb/c/c2/Noxolo.png/250px-Noxolo.png", "notable_skills": ["Deception", "Medicine", "Performance", "Religion"] },
+    { "name": "Okoro", "branchId": "uzunjati", "bonus_perk": "Routine Senghor: Okoro è noto per la sua coerenza e la sua routine, non deviando mai dal suo percorso. Quando si studia in gruppo, si trattano sia i fallimenti che i successi critici come successi.", "personality_tag": "Il Cantastorie Solare", "image_ref": "https://pathfinderwiki.com/w/images/thumb/d/d4/Okoro_Obu.png/250px-Okoro_Obu.png", "notable_skills": ["Athletics", "Diplomacy", "Performance", "Occultism"] }
   ],
   "curriculum": {
     "Corsi Generali": [
       { "subject": "Piani del Multiverso", "skills": "Arcana, Occultism, Religion", "master": "Lesedi", "year": 1 },
       { "subject": "Sulle Essence II", "skills": "Arcana, Nature, Occultism, Religion", "master": "Ot, Ulawa", "year": 1 },
-      { "subject": "Paradigmi Magici e Teoria Magica Avanzata (Gradi 3-4)", "skills": "Arcana, Occultism, Society", "master": "Ot", "year": 1 }
+      { "subject": "Paradigmi Magici e Teoria Magica Avanzata (Gradi 3-4)", "skills": "Arcana, Occultism, Society", "master": "Ot", "year": 1 },
+      { "subject": "Flussi di Etere e Risonanza Planare", "skills": "Arcana, Occultism, Religion", "master": "Lesedi", "year": 2 },
+      { "subject": "Sulle Essence III: Sintesi Elementale", "skills": "Arcana, Nature, Occultism", "master": "Ot, Ulawa", "year": 2 },
+      { "subject": "Etica della Magia e Responsabilità Sociale", "skills": "Diplomacy, Society, Legal Lore", "master": "Janatimo", "year": 2 }
     ],
     "Corsi per Portatori della Cascata": [
       { "subject": "Origini del Multiverso e Rapporti fra le Divinità", "skills": "Arcana, Occultism, Religion", "master": "Lesedi", "year": 1 },
       { "subject": "Creature Extraplanari e i loro Capricci", "skills": "Arcana, Occultism, Nature", "master": "Lesedi", "year": 1 },
       { "subject": "Trattati delle Tradizione e Struttura della Magia", "skills": "Arcana, Occultism, Society", "master": "Ot", "year": 1 },
-      { "subject": "Gradi di Incantesimo e Geometria Avanzati", "skills": "Arcana, Occultism, Religion", "master": "Ot", "year": 1 }
+      { "subject": "Gradi di Incantesimo e Geometria Avanzati", "skills": "Arcana, Occultism, Religion", "master": "Ot", "year": 1 },
+      { "subject": "Teologia Comparata delle Distese di Mwangi", "skills": "Religion, Occultism, Society", "master": "Lesedi", "year": 2 },
+      { "subject": "Geometria Sacra e Sigilli di Confinamento", "skills": "Arcana, Occultism, Crafting", "master": "Ot", "year": 2 },
+      { "subject": "Analisi dei Flussi Magici nelle Linee di Forza", "skills": "Arcana, Nature, Occultism", "master": "Koride", "year": 2 },
+      { "subject": "Ermeneutica dei Testi di Jatembe", "skills": "Arcana, Religion, Academia Lore", "master": "Janatimo", "year": 2 }
     ],
     "Corsi per Rami di Smeraldo": [
       { "subject": "Dalla Savana alla Giungla: Le Tribù Zenj", "skills": "Diplomacy, Society, Mwangi Tribes Lore", "master": "Cerqyris*", "year": 1 },
       { "subject": "Società segrete: I Leoni Luminosi di Mzali", "skills": "Diplomacy, Society, Mzali Lore", "master": "Cerqyris*", "year": 1 },
       { "subject": "La Rivoluzione Vidrica e le Potenze Straniere", "skills": "Deception, Diplomacy, Religion", "master": "Zuma", "year": 1 },
-      { "subject": "L'occhio di Abendego e la Caduta del Popolo Lirgeni", "skills": "Diplomacy, Occultism, Religion", "master": "Zuma", "year": 1 }
+      { "subject": "L'occhio di Abendego e la Caduta del Popolo Lirgeni", "skills": "Diplomacy, Occultism, Religion", "master": "Zuma", "year": 1 },
+      { "subject": "Geopolitica del Mare Interno e Relazioni Estere", "skills": "Diplomacy, Society, Politics Lore", "master": "Cerqyris", "year": 2 },
+      { "subject": "Protocolli Diplomatici con le Corti Fatate", "skills": "Diplomacy, Nature, Performance", "master": "Cerqyris", "year": 2 },
+      { "subject": "Economia della Ricostruzione a Vidrian", "skills": "Society, Merchant Lore, Diplomacy", "master": "Zuma", "year": 2 },
+      { "subject": "Mediazione Culturale nelle Terre Inondate", "skills": "Diplomacy, Religion, Medicine", "master": "Zuma", "year": 2 }
     ],
     "Corsi per Scrittori della Pioggia": [
       { "subject": "Le Rovine di Kho", "skills": "Survival, Stealth, Kho Lore", "master": "Mezitani", "year": 1 },
       { "subject": "La Terza grande Città: Il mistero dell'improvvisa scomparsa di Bloodsalt", "skills": "Nature, Stealth, Bloodsalt Lore", "master": "Mezitani", "year": 1 },
       { "subject": "Habitat naturali nelle Terre Inondate", "skills": "Nature, Survival, Yamasa Lore", "master": "Ulawa", "year": 1 },
-      { "subject": "Malattie e Veleni", "skills": "Medicine, Survival, Crafting", "master": "Ulawa", "year": 1 }
+      { "subject": "Malattie e Veleni", "skills": "Medicine, Survival, Crafting", "master": "Ulawa", "year": 1 },
+      { "subject": "Archeologia Magica: Recupero dei Manufatti Shory", "skills": "Arcana, Stealth, Thievery", "master": "Mezitani", "year": 2 },
+      { "subject": "Navigazione Astrale e Orientamento Selvaggio", "skills": "Survival, Nature, Astronomy Lore", "master": "Mezitani", "year": 2 },
+      { "subject": "Botanica Alchemica e Antidoti Avanzati", "skills": "Nature, Medicine, Crafting", "master": "Ulawa", "year": 2 },
+      { "subject": "Tracciamento di Creature Infette dal Vuoto", "skills": "Survival, Nature, Medicine", "master": "Ulawa", "year": 2 }
     ],
     "Corsi per Maghi del Sole Tempestoso": [
       { "subject": "Tecniche Complesse di Tian Xia", "skills": "Performance, Acrobatics, Athletics", "master": "Ayuwari", "year": 1 },
       { "subject": "Eseguire Attacchi non Letali con Vigore", "skills": "Intimidation, Acrobatics, Athletics", "master": "Ayuwari", "year": 1 },
       { "subject": "L'Impero Shory I", "skills": "Intimidation, Arcana, Society", "master": "Tahenkot", "year": 1 },
-      { "subject": "Voli Magici", "skills": "Performance, Acrobatics, Arcana", "master": "Tahenkot", "year": 1 }
+      { "subject": "Voli Magici", "skills": "Performance, Acrobatics, Arcana", "master": "Tahenkot", "year": 1 },
+      { "subject": "Tattiche di Combattimento Aereo", "skills": "Acrobatics, Athletics, Warfare Lore", "master": "Ayuwari", "year": 2 },
+      { "subject": "Psicologia della Paura e Comando in Battaglia", "skills": "Intimidation, Diplomacy, Society", "master": "Ayuwari", "year": 2 },
+      { "subject": "Ingegneria Militare degli Antichi Shory", "skills": "Crafting, Arcana, Architecture Lore", "master": "Tahenkot", "year": 2 },
+      { "subject": "Manovre Evasive e Proiezione di Forza", "skills": "Acrobatics, Athletics, Arcana", "master": "Tahenkot", "year": 2 }
     ],
     "Corsi per Uzunjati": [
       { "subject": "Storia dell'Impero Mzali I: Il Consiglio di Mwanyisa", "skills": "Mzali Lore, Religion, Society", "master": "Ahassunu", "year": 1 },
       { "subject": "La Diplomazia dietro i Movimenti Abolizionisti", "skills": "Anthusis Lore, Diplomacy, Society", "master": "Ahassunu", "year": 1 },
       { "subject": "Le maschere dei Dieci Guerrieri Magici", "skills": "Crafting, Academia Lore, Society", "master": "Nhyira", "year": 1 },
-      { "subject": "Design e Architettura Magaambyane", "skills": "Crafting, Architecture Lore, Society", "master": "Nhyira", "year": 1 }
+      { "subject": "Design e Architettura Magaambyane", "skills": "Crafting, Architecture Lore, Society", "master": "Nhyira", "year": 1 },
+      { "subject": "L'Arte del Racconto come Strumento Educativo", "skills": "Performance, Diplomacy, Library Lore", "master": "Janatimo", "year": 2 },
+      { "subject": "Mitologia Comparata: Jatembe e i Dieci Guerrieri", "skills": "Religion, Society, Storytelling Lore", "master": "Janatimo", "year": 2 },
+      { "subject": "Simbolismo Rituale nelle Maschere Cerimoniali", "skills": "Crafting, Religion, Occultism", "master": "Nhyira", "year": 2 },
+      { "subject": "Conservazione dei Manoscritti e Restauro Magico", "skills": "Crafting, Library Lore, Society", "master": "Nhyira", "year": 2 }
     ],
     "Corsi Elettivi": [
       { "subject": "Allevamento e cura degli insetti", "skills": "Nature, Survival, Insects Lore", "master": "Ulawa", "year": 1 },
@@ -197,7 +220,14 @@ export const magaambyaData: MagaambyaData = {
       { "subject": "Le Meraviglie di Alkenstar", "skills": "Arcana, Crafting, Occultism", "master": "Mezitani", "year": 1 },
       { "subject": "Musica Mbira di Nantambu", "skills": "Diplomacy, Performance, Society", "master": "Ot", "year": 1 },
       { "subject": "La Verità dei Nomi", "skills": "Deception, Diplomacy, Society", "master": "Fernstone*", "year": 1 },
-      { "subject": "Arti e Teatro di Nantambu", "skills": "Performance, Art Lore, Theater Lore", "master": "Nhyira, Zuma", "year": 1 }
+      { "subject": "Arti e Teatro di Nantambu", "skills": "Performance, Art Lore, Theater Lore", "master": "Nhyira, Zuma", "year": 1 },
+      { "subject": "Entomologia Applicata e Seta Magica", "skills": "Nature, Crafting, Insects Lore", "master": "Ulawa", "year": 2 },
+      { "subject": "Tatuaggi Protettivi e Sigilli Epidermici", "skills": "Crafting, Occultism, Medicine", "master": "Zuma", "year": 2 },
+      { "subject": "Meccanica degli Automi di Alkenstar", "skills": "Crafting, Arcana, Engineering Lore", "master": "Mezitani", "year": 2 },
+      { "subject": "Composizione Armonica per Strumenti Mbira", "skills": "Performance, Society, Art Lore", "master": "Ot", "year": 2 },
+      { "subject": "L'Etica del Segreto e la Manipolazione dell'Informazione", "skills": "Deception, Stealth, Society", "master": "Fernstone", "year": 2 },
+      { "subject": "Drammaturgia e Retorica Avanzata", "skills": "Performance, Deception, Society", "master": "Janatimo, Zuma", "year": 2 },
+      { "subject": "Speciale Jix: Divergenze Materiche nella Necrosofia Applicata: Verso un Rituale di Trascendenza Fisica.", "skills": "Arcana, Occultism, Religion", "master": "Ot", "year": 2 }
     ]
   },
   "standardDCs": {

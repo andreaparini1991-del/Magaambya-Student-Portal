@@ -1,7 +1,24 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import Papa from 'papaparse';
+import { 
+  User, 
+  BookOpen, 
+  Users, 
+  Scroll, 
+  Sparkles, 
+  ChevronDown, 
+  Star, 
+  GraduationCap, 
+  Lightbulb, 
+  Check, 
+  X,
+  Search,
+  BookMarked
+} from 'lucide-react';
 import { magaambyaData } from './data';
-import { Branch, Student, Activity, Course } from './types';
+import { Branch, Student, Activity, Course, RemoteCharacter } from './types';
 
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTIdtEGntFWlvAg6UOV7yde1p-WsxxSh5Y4Dq0d8Has0H1F-pO5EHGF0HirYQDA7er-yZi0XdPYDY3D/pub?gid=163951235&single=true&output=csv";
 
@@ -35,17 +52,19 @@ const friendshipRanks = [
 
 const Icon = ({ name, className = "w-4 h-4" }: { name: string, className?: string }) => {
   switch (name) {
-    case 'user': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21v-2a4 4 0 014-4h8a4 4 0 014-4v2" /></svg>;
-    case 'book-open': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>;
-    case 'users': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>;
-    case 'scroll': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>;
-    case 'sparkles': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-7.714 2.143L11 21l-2.286-6.857L1 12l7.714-2.143L11 3z" /></svg>;
-    case 'chevron-down': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" /></svg>;
-    case 'star': return <svg className={className} fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>;
-    case 'academic-cap': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" /></svg>;
-    case 'light-bulb': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.674M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z" /></svg>;
-    case 'check': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>;
-    case 'x': return <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" /></svg>;
+    case 'user': return <User className={className} />;
+    case 'book-open': return <BookOpen className={className} />;
+    case 'users': return <Users className={className} />;
+    case 'scroll': return <Scroll className={className} />;
+    case 'sparkles': return <Sparkles className={className} />;
+    case 'chevron-down': return <ChevronDown className={className} />;
+    case 'star': return <Star className={className} />;
+    case 'academic-cap': return <GraduationCap className={className} />;
+    case 'light-bulb': return <Lightbulb className={className} />;
+    case 'check': return <Check className={className} />;
+    case 'x': return <X className={className} />;
+    case 'search': return <Search className={className} />;
+    case 'book-marked': return <BookMarked className={className} />;
     default: return null;
   }
 };
@@ -77,6 +96,16 @@ const CustomSelect: React.FC<CustomSelectProps> = ({ label, value, options, onCh
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setIsOpen(!isOpen);
+    } else if (e.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
+
   return (
     <div className={`relative ${className}`} ref={dropdownRef} style={{ zIndex: isOpen ? 100 : 'auto' }}>
       {label && <label className="text-[10px] font-bold uppercase text-stone-500 mb-1.5 block tracking-widest">{label}</label>}
@@ -84,7 +113,10 @@ const CustomSelect: React.FC<CustomSelectProps> = ({ label, value, options, onCh
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full flex items-center justify-between bg-white border border-stone-200 px-3 py-2.5 text-[13px] font-bold rounded-sm shadow-sm transition-all focus:outline-none ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        onKeyDown={handleKeyDown}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        className={`w-full flex items-center justify-between bg-white border border-stone-200 px-3 py-2.5 text-[13px] font-bold rounded-sm shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#7b1113]/20 ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-stone-300'}`}
         style={{ borderLeft: `3px solid ${accentColor}`, color: selectedOption ? (selectedOption.color || accentColor) : '#a8a29e' }}
       >
         <div className="flex flex-col items-start truncate text-left">
@@ -93,33 +125,44 @@ const CustomSelect: React.FC<CustomSelectProps> = ({ label, value, options, onCh
         <Icon name="chevron-down" className={`w-3 h-3 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
-      {isOpen && (
-        <div className="absolute z-[100] top-full left-0 right-0 mt-1 bg-white border border-stone-200 shadow-xl max-h-60 overflow-y-auto animate-magic">
-          {options.map((opt, idx) => (
-            <button
-              key={idx}
-              type="button"
-              disabled={opt.disabled}
-              onClick={() => {
-                if (!opt.disabled) {
-                  onChange(opt.value);
-                  setIsOpen(false);
-                }
-              }}
-              className={`w-full text-left px-4 py-3 border-b border-stone-50 last:border-0 transition-colors flex items-center gap-2 ${opt.disabled ? 'bg-stone-50 opacity-50 cursor-not-allowed' : 'hover:bg-stone-50 active:bg-stone-100'}`}
-              style={{ color: opt.disabled ? '#a8a29e' : (opt.color || '#2c241d'), fontWeight: value === opt.value ? 'bold' : 'normal' }}
-            >
-              <div className="flex-1 flex flex-col">
-                <span className="flex items-center gap-2">
-                   {value === opt.value && <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: opt.color || accentColor }}></div>}
-                   {opt.label}
-                </span>
-                {opt.subtitle && <span className="text-[10px] italic opacity-60 ml-3.5 leading-tight">{opt.subtitle}</span>}
-              </div>
-            </button>
-          ))}
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 5 }}
+            transition={{ duration: 0.2 }}
+            className="absolute z-[100] top-full left-0 right-0 mt-1 bg-white border border-stone-200 shadow-xl max-h-60 overflow-y-auto rounded-sm"
+            role="listbox"
+          >
+            {options.map((opt, idx) => (
+              <button
+                key={idx}
+                type="button"
+                role="option"
+                aria-selected={value === opt.value}
+                disabled={opt.disabled}
+                onClick={() => {
+                  if (!opt.disabled) {
+                    onChange(opt.value);
+                    setIsOpen(false);
+                  }
+                }}
+                className={`w-full text-left px-4 py-3 border-b border-stone-50 last:border-0 transition-colors flex items-center gap-2 ${opt.disabled ? 'bg-stone-50 opacity-50 cursor-not-allowed' : 'hover:bg-stone-50 active:bg-stone-100'}`}
+                style={{ color: opt.disabled ? '#a8a29e' : (opt.color || '#2c241d'), fontWeight: value === opt.value ? 'bold' : 'normal' }}
+              >
+                <div className="flex-1 flex flex-col">
+                  <span className="flex items-center gap-2">
+                     {value === opt.value && <motion.div layoutId="active-indicator" className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: opt.color || accentColor }}></motion.div>}
+                     {opt.label}
+                  </span>
+                  {opt.subtitle && <span className="text-[10px] italic opacity-60 ml-3.5 leading-tight">{opt.subtitle}</span>}
+                </div>
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -129,11 +172,11 @@ const FormattedText: React.FC<{ text: string; className?: string }> = ({ text, c
   return (
     <div className={className}>
       {paragraphs.map((para, i) => (
-        <div key={i} className={i > 0 ? "mt-2" : ""}>
+        <div key={i} className={i > 0 ? "mt-3" : ""}>
           {para.split('\n').map((line, j) => {
              const parts = line.split(/(\*\*.*?\*\*)/g);
              return (
-               <div key={j} className="mb-0.5 last:mb-0">
+               <div key={j} className="mb-1 last:mb-0">
                  {parts.map((part, k) => {
                    if (part.startsWith('**') && part.endsWith('**')) {
                      return <strong key={k} className="font-bold text-[#7b1113]">{part.slice(2, -2)}</strong>;
@@ -251,42 +294,53 @@ const App: React.FC = () => {
   const [pendingFriendship, setPendingFriendship] = useState<{ studentName: string, level: number } | null>(null);
 
   // CSV LOADING STATE
-  const [remoteCharacters, setRemoteCharacters] = useState<any[]>([]);
+  const [remoteCharacters, setRemoteCharacters] = useState<RemoteCharacter[]>([]);
   const [isLoadingCSV, setIsLoadingCSV] = useState(true);
 
   useEffect(() => {
-    fetch(CSV_URL)
-      .then(response => response.text())
-      .then(csvText => {
-        const lines = csvText.split('\n').map(l => l.split(',').map(c => c.replace(/"/g, '').trim()));
-        const headers = lines[0]; // Campo, Jix, Nerdock, Dandy
-        const characters = headers.slice(1).map((name, index) => {
-          const colIdx = index + 1;
-          const charData: any = { name };
-          lines.slice(1).forEach(row => {
-            const field = row[0];
-            const val = row[colIdx];
-            if (field) charData[field] = val;
+    Papa.parse(CSV_URL, {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: (results) => {
+        // results.data is an array of objects where keys are headers
+        // The headers are: Campo, Jix, Nerdock, Dandy
+        const data = results.data as any[];
+        if (data.length === 0) {
+          setIsLoadingCSV(false);
+          return;
+        }
+
+        // We need to pivot the data. The first column is "Campo".
+        // The other columns are character names.
+        const headers = Object.keys(data[0]);
+        const charNames = headers.filter(h => h !== "Campo" && h !== "");
+
+        const characters: RemoteCharacter[] = charNames.map(name => {
+          const charObj: RemoteCharacter = { name };
+          data.forEach(row => {
+            const field = row["Campo"];
+            const val = row[name];
+            if (field) charObj[field] = val;
           });
-          return charData;
+          return charObj;
         });
+
         setRemoteCharacters(characters);
         setIsLoadingCSV(false);
-      })
-      .catch(err => {
+      },
+      error: (err) => {
         console.error("Errore caricamento CSV:", err);
         setIsLoadingCSV(false);
-      });
+      }
+    });
   }, []);
 
   // Handle character selection from the CSV data
   const handleCharacterSelect = (name: string) => {
     setCharName(name);
-    // Explicitly handle character search and type conversion to avoid 'unknown' issues
-    const data = remoteCharacters.find(c => (c as any).name === name);
-    if (!data) return;
-
-    const charData = data as Record<string, any>;
+    const charData = remoteCharacters.find(c => c.name === name);
+    if (!charData) return;
 
     // Ensure numeric conversion for all levels
     if (charData["Livello"] !== undefined) {
@@ -324,6 +378,8 @@ const App: React.FC = () => {
       if (val !== undefined && val !== "") {
         const num = parseInt(String(val), 10);
         if (!isNaN(num)) {
+          // In the CSV, levels might be 1-6 (Conoscente to Amato)
+          // We store 0-5
           newFriendships[student.name] = Math.max(0, Math.min(5, num - 1));
         }
       }
@@ -353,7 +409,7 @@ const App: React.FC = () => {
   const sBranchName = useMemo(() => magaambyaData.branches.find(b => b.id === secondaryBranch)?.name || 'Ramo Secondario', [secondaryBranch]);
 
   const maxFriendshipLevel = useMemo(() => {
-    const vals = Object.values(friendships);
+    const vals = Object.values(friendships) as number[];
     return vals.length > 0 ? Math.max(...vals) : 0;
   }, [friendships]);
 
